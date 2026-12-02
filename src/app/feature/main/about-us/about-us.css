@@ -1,0 +1,326 @@
+
+.about-container {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 40px 5%;
+  box-sizing: border-box;
+  background: #fff;
+  color: #1B3A64;
+  font-family: Arial, sans-serif;
+}
+
+/* Journey Section */
+.journey-section {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 50px;
+  margin-bottom: 50px;
+}
+
+.journey-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.journey-text h1,
+.values-intro h1,
+.achievements-section h1 {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.journey-text p,
+.values-intro p {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+/* زر Primary CTA */
+.btn-primary {
+  display: inline-block;
+  background-color: #AD8160;
+  color: #ffffff;
+  padding: 12px 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  margin-bottom: 30px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #AD8160;
+  transform: translateY(-2px);
+}
+
+/* Statistics */
+.statistics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  width: 100%;
+  margin: 0;
+}
+
+.stat-card {
+  min-height: 95px;
+  padding: 12px 10px;
+  border: 1px solid #DED4CA;
+  border-radius: 8px;
+  background: #FFFDFA;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+.stat-card h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1B3A64;
+  margin: 0;
+}
+
+.stat-card p {
+  font-size: 11px;
+  color: #777;
+  margin: 0;
+}
+
+/* Journey Image & Badge Wrapper */
+.journey-image-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.journey-image-wrapper::before {
+  content: "";
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background-color: #EFE4D6;
+  bottom: -15px;
+  left: -15px;
+  border-radius: 20px;
+  z-index: 1;
+}
+
+.journey-img {
+  position: relative;
+  z-index: 2;
+  width: 75%;
+  height: auto;
+  border-radius: 20px;
+  display: block;
+}
+
+/* الشارة العائمة Floating Badge */
+.image-badge {
+  position: absolute;
+  bottom: 15px;
+  right: -10px;
+  z-index: 3;
+  background: #ffffff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  border-left: 4px solid #AD8160;
+  transition: transform 0.3s ease;
+}
+
+.image-badge:hover {
+  transform: scale(1.05);
+}
+
+.image-badge span {
+  font-weight: bold;
+  color: #1B3A64;
+  font-size: 13px;
+}
+
+.image-badge p {
+  margin: 0;
+  font-size: 10px;
+  color: #777;
+}
+
+/* Values Section */
+.values-section {
+  display: grid;
+  grid-template-columns: 0.85fr 1.5fr;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 55px;
+  background: #FDFBF7;
+  padding: 35px 30px;
+  border-radius: 12px;
+  border: 1px solid #EFE4D6;
+}
+
+.values-intro {
+  border-right: 1px solid #CCC;
+  padding: 10px 25px 10px 0;
+}
+
+.values-intro p {
+  margin-bottom: 0;
+}
+
+.values-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  text-align: center;
+}
+
+.value-item {
+  transition: transform 0.3s ease;
+}
+
+.value-item:hover {
+  transform: translateY(-4px);
+}
+
+.value-icon {
+  width: 42px;
+  height: 42px;
+  background: #AD8160;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 12px;
+  font-size: 18px;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.value-item:hover .value-icon {
+  background: #1B3A64;
+  color: #ffffff;
+}
+
+.value-item h3 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.value-item p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: #888;
+}
+
+/* Achievements Section */
+.achievements-section {
+  border: 1px solid #D9C8B9;
+  border-radius: 8px;
+  background: #FFFDFA;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.achievements-section h1 {
+  margin-bottom: 7px;
+}
+
+.achievements-description {
+  font-size: 11px;
+  line-height: 1.7;
+  color: #45515B;
+  margin-bottom: 20px;
+}
+
+.achievements-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.achievement-card {
+  min-height: 120px;
+  padding: 20px 15px;
+  border: 1px solid #DED4CA;
+  border-radius: 7px;
+  background: #fff;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.achievement-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.06);
+}
+
+.achievement-card h3 {
+  font-size: 16px;
+  color: #1B3A64;
+  margin-bottom: 12px;
+}
+
+.achievement-card p {
+  font-size: 10px;
+  line-height: 1.7;
+  color: #858B90;
+  margin: 0;
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .journey-section {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-container {
+    padding: 25px 18px;
+  }
+
+  .values-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 25px 20px;
+  }
+
+  .values-intro {
+    border-right: none;
+    border-bottom: 1px solid #CCC;
+    padding: 0 0 20px;
+  }
+
+  .values-list {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 25px;
+  }
+
+  .achievements-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 450px) {
+  .statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card {
+    min-height: 80px;
+  }
+}
