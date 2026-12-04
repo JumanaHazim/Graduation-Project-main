@@ -3,13 +3,13 @@
 }
 
 .home-page {
-    width: min(100% - 48px, 1280px);
-    margin: 0 auto;
-    padding: 24px 0 36px;
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
 .hero {
-    min-height: 490px;
+    min-height: 460px;
     display: grid;
     grid-template-columns: 0.9fr 1.1fr;
     align-items: center;
@@ -159,10 +159,6 @@
 }
 
 @media (max-width: 480px) {
-    .home-page {
-        width: min(100% - 32px, 1280px);
-    }
-
     .property-search {
         grid-template-columns: 1fr;
     }

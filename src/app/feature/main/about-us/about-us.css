@@ -1,13 +1,11 @@
 
 .about-container {
   width: 100%;
-  max-width: 100%;
   margin: 0;
-  padding: 40px 5%;
+  padding: 0;
   box-sizing: border-box;
-  background: #fff;
-  color: #1B3A64;
-  font-family: Arial, sans-serif;
+  color: #1b365d;
+  font-family: inherit;
 }
 
 /* Journey Section */
@@ -15,8 +13,8 @@
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
   align-items: center;
-  gap: 50px;
-  margin-bottom: 50px;
+  gap: clamp(32px, 5vw, 64px);
+  margin-bottom: clamp(40px, 5vw, 64px);
 }
 
 .journey-content {
@@ -28,15 +26,15 @@
 .journey-text h1,
 .values-intro h1,
 .achievements-section h1 {
-  font-size: 30px;
+  font-size: clamp(28px, 3vw, 36px);
   font-weight: 700;
-  margin-bottom: 15px;
+  margin: 0 0 16px;
 }
 
 .journey-text p,
 .values-intro p {
-  font-size: 13px;
-  line-height: 1.7;
+  font-size: 15px;
+  line-height: 1.75;
   color: #777;
   margin-bottom: 20px;
 }
@@ -64,7 +62,7 @@
 .statistics {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 15px;
+  gap: 14px;
   width: 100%;
   margin: 0;
 }
@@ -123,8 +121,10 @@
 .journey-img {
   position: relative;
   z-index: 2;
-  width: 75%;
-  height: auto;
+  width: 100%;
+  max-width: 520px;
+  height: 360px;
+  object-fit: cover;
   border-radius: 20px;
   display: block;
 }
@@ -164,10 +164,10 @@
   display: grid;
   grid-template-columns: 0.85fr 1.5fr;
   align-items: center;
-  gap: 30px;
-  margin-bottom: 55px;
+  gap: clamp(24px, 3vw, 40px);
+  margin-bottom: clamp(40px, 5vw, 64px);
   background: #FDFBF7;
-  padding: 35px 30px;
+  padding: clamp(24px, 3vw, 36px);
   border-radius: 12px;
   border: 1px solid #EFE4D6;
 }
@@ -232,8 +232,8 @@
   border: 1px solid #D9C8B9;
   border-radius: 8px;
   background: #FFFDFA;
-  padding: 25px;
-  margin-bottom: 25px;
+  padding: clamp(22px, 3vw, 32px);
+  margin-bottom: 0;
 }
 
 .achievements-section h1 {
@@ -241,7 +241,7 @@
 }
 
 .achievements-description {
-  font-size: 11px;
+  font-size: 14px;
   line-height: 1.7;
   color: #45515B;
   margin-bottom: 20px;
@@ -274,7 +274,7 @@
 }
 
 .achievement-card p {
-  font-size: 10px;
+  font-size: 14px;
   line-height: 1.7;
   color: #858B90;
   margin: 0;
@@ -286,13 +286,13 @@
     grid-template-columns: 1fr;
     gap: 40px;
   }
+
+  .journey-image-wrapper {
+    max-width: 640px;
+  }
 }
 
 @media (max-width: 768px) {
-  .about-container {
-    padding: 25px 18px;
-  }
-
   .values-section {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -312,6 +312,11 @@
 
   .achievements-list {
     grid-template-columns: 1fr;
+  }
+
+  .journey-img {
+    height: auto;
+    max-height: 380px;
   }
 }
 

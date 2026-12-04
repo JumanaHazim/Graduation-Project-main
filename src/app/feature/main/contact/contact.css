@@ -7,10 +7,10 @@
 /* ========== Hero ========== */
 .hero {
   position: relative;
-  height: 280px;
-  width: 85%;
-  margin: 15px auto;
-   background: url('/images/contact-us.jpg') center / cover no-repeat;
+  min-height: clamp(220px, 24vw, 280px);
+  width: 100%;
+  margin: 0 auto;
+  background: url('/images/contact-us.jpg') center / cover no-repeat;
   display: flex;
   align-items: center;
 }
@@ -22,7 +22,7 @@
 }
 .hero__content {
   position: relative;
-  padding-left: 60px;
+  padding: 32px clamp(24px, 5vw, 60px);
   color: #fff;
 }
 .hero__eyebrow {
@@ -42,13 +42,13 @@
 }
 .hero__title {
   margin: 4px 0 0;
-  font-size: 56px;
+  font-size: clamp(38px, 5vw, 56px);
   font-weight: 400;
   line-height: 1.1;
 }
 .hero__subtitle {
-  margin: 18px 0 0 48px;
-  font-size: 20px;
+  margin: 18px 0 0 clamp(0px, 3vw, 48px);
+  font-size: clamp(16px, 2vw, 20px);
   font-weight: 400;
 }
 
@@ -56,10 +56,12 @@
 .contact {
   display: flex;
   justify-content: space-between;
-  gap: 60px;
+  align-items: flex-start;
+  gap: clamp(32px, 5vw, 60px);
+  width: 100%;
   max-width: 1100px;
-  margin: 40px auto  60px;
-  padding: 0 20px;
+  margin: clamp(32px, 4vw, 48px) auto 0;
+  padding: 0;
 }
 
 /* ========== Form ========== */
@@ -111,7 +113,7 @@
 }
 .field textarea {
   height: 60px;
-  padding: 10px px;
+  padding: 10px 14px;
   resize: vertical;
 }
 .field input::placeholder,
@@ -178,7 +180,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin-bottom: 50px;
+  margin-bottom: 32px;
 }
 .item__icon {
   flex: 0 0 48px;
@@ -216,7 +218,26 @@
   .details {
     max-width: 100%;
   }
-  .hero__title {
-    font-size: 40px;
+  .details__title {
+    margin-bottom: 28px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero__eyebrow {
+    gap: 12px;
+  }
+
+  .hero__line {
+    width: 56px;
+  }
+
+  .contact {
+    margin-top: 28px;
+  }
+
+  .btn,
+  .success {
+    margin-left: 38px;
   }
 }

@@ -1,11 +1,11 @@
-<nav class="navbar">
+<nav class="navbar fixed-top">
   <!-- Left Section -->
   <div class="navbar-left">
     <button class="menu-toggle" type="button" (click)="toggleMenu()">
       <i class="fa-solid fa-bars"></i>
     </button>
 
-    <a routerLink="" class="logo">
+    <a routerLink="/" class="logo">
       <img src="/images/logo without background.png" alt="Nevora Logo" />
     </a>
   </div>
@@ -13,39 +13,44 @@
   <!-- Navigation Links -->
   <div class="nav-links" [class.active]="isMenuOpen">
     <a
-      routerLink="/home"
-      routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
+      routerLink="/"
+      fragment="home"
+      [class.active]="activeSection() === 'home'"
       (click)="closeMenu()"
     >
       Home
     </a>
 
-    <a routerLink="/about-us" routerLinkActive="active" (click)="closeMenu()"> About Us </a>
+    <a
+      routerLink="/"
+      fragment="about-us"
+      [class.active]="activeSection() === 'about-us'"
+      (click)="closeMenu()"
+    >
+      About Us
+    </a>
 
     <div class="dropdown">
       <a
-        routerLink="/property"
+        routerLink="/"
+        fragment="property"
         class="dropdown-toggle"
-        (click)="toggleDropdown()"
-        [class.active]="isDropdownOpen"
+        [class.active]="activeSection() === 'property'"
+        (click)="closeMenu()"
       >
         <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
         Property
       </a>
-
-      <!-- <div class="dropdown-menu" [class.show]="isDropdownOpen">
-        <a routerLink="/properties" (click)="closeMenu()"> All Properties </a>
-
-        <a routerLink="/properties/buy" (click)="closeMenu()"> Buy Property </a>
-
-        <a routerLink="/properties/rent" (click)="closeMenu()"> Rent Property </a>
-
-        <a routerLink="/properties/sell" (click)="closeMenu()"> Sell Property </a>
-      </div> -->
     </div>
 
-    <a routerLink="/contact" routerLinkActive="active" (click)="closeMenu()"> Contact </a>
+    <a
+      routerLink="/"
+      fragment="contact"
+      [class.active]="activeSection() === 'contact'"
+      (click)="closeMenu()"
+    >
+      Contact
+    </a>
   </div>
 
   <!-- Right Section -->
@@ -62,35 +67,35 @@
   </div>
 </nav>
 
-
-<!-- Sidebar Overlay -->
-<!-- <div class="sidebar-overlay" [class.show]="isMenuOpen" (click)="closeMenu()">
-      <i class="fa-solid fa-xmark"></i>
-</div> -->
-
 <!-- Sidebar Menu -->
-
 <aside class="sidebar" [class.open]="isMenuOpen">
-  <!-- Sidebar Header / Logo -->
+
+  <!-- Sidebar Header -->
   <div class="sidebar-header">
-    <a routerLink="/home" class="sidebar-logo" (click)="closeMenu()">
-      <!-- <img src="/images/logo without background.png" alt="Nevora Logo" /> -->
+    <a routerLink="/" fragment="home" class="sidebar-logo" (click)="closeMenu()">
     </a>
-    <button class="close-sidebar" type="button" aria-label="Close menu" (click)="closeMenu()">
+
+    <button
+      class="close-sidebar"
+      type="button"
+      aria-label="Close menu"
+      (click)="closeMenu()"
+    >
       <i class="fa-solid fa-arrow-left-long"></i>
     </button>
   </div>
-  
 
   <!-- Sidebar Navigation Links -->
   <nav class="sidebar-links">
+
     <a
-      routerLink="/home"
+      routerLink="/"
+      fragment="home"
       routerLinkActive="active"
-      [routerLinkActiveOptions]="{ exact: true }"
       (click)="closeMenu()"
     >
-      <i class="fa-solid fa-house"></i> <span>Home</span>
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
     </a>
 
     <a routerLink="/properties" routerLinkActive="active" (click)="closeMenu()">
@@ -137,10 +142,13 @@
       <i class="text-white fa-solid fa-gear"></i>
       <span>Settings</span>
     </a>
+
   </nav>
 
-  <!-- Promo Banner / Image Section -->
+  <!-- Promo Banner -->
   <div class="sidebar-banner">
     <img src="/images/Slider Photo.jpeg" alt="Building Better Tomorrows" />
   </div>
+
 </aside>
+```
