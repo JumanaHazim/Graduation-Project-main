@@ -1,1 +1,69 @@
-<h1 class="text-center ">footer works!</h1>
+<footer class="footer">
+  <div class="footer-top">
+
+    
+    <section class="brand">
+      <a routerLink="/home" class="logo-box">
+        <img src="/images/logo without background.png" alt="Nevora" />
+      </a>
+      <p class="tagline">Find your dream home</p>
+
+      <p class="slogan">Find the perfect place to call home</p>
+      <p class="slogan">Better homes. Brighter futures.</p>
+
+      <ul class="contact-info">
+        <li>📧 <a href="mailto:Nevora@website.com">Email : Nevora@website.com</a></li>
+        <li>📞 <a href="tel:01002003001">Phone: 01002003001</a></li>
+        <li>📍 <span>Cairo, Egypt</span></li>
+      </ul>
+    </section>
+
+    <!-- Quick Links -->
+    <nav class="links-col">
+      <span class="gold-line"></span>
+      <h4>Quick Links:</h4>
+      <a routerLink="/home" routerLinkActive="active">Home <span>&gt;</span></a>
+      <a routerLink="/properties" routerLinkActive="active">Properties <span>&gt;</span></a>
+      <a routerLink="/about" routerLinkActive="active">About Us <span>&gt;</span></a>
+      <a routerLink="/profile" routerLinkActive="active">Profile <span>&gt;</span></a>
+    </nav>
+
+    <!-- Support -->
+    <nav class="links-col">
+      <span class="gold-line"></span>
+      <h4>Support:</h4>
+      <a routerLink="/contact" routerLinkActive="active">Contact Us <span>&gt;</span></a>
+      <a routerLink="/report" routerLinkActive="active">Report an Issue <span>&gt;</span></a>
+      <a routerLink="/help" routerLinkActive="active">Help Center <span>&gt;</span></a>
+    </nav>
+
+    <!-- Follow Us -->
+    <section class="social-col">
+      <span class="gold-line"></span>
+      <h4>Follow Us:</h4>
+      <div class="social-icons">
+        <a href="https://facebook.com" target="_blank" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com" target="_blank" aria-label="Instagram">
+          <i class="fa-brands fa-instagram"></i>
+        </a>
+        <a href="https://twitter.com" target="_blank" aria-label="Twitter">
+          <i class="fa-brands fa-twitter"></i>
+        </a>
+      </div>
+    </section>
+
+    <img class="houses" src="/images/footer-houses.svg" alt="houses" />
+  </div>
+
+ 
+  <div class="footer-bottom">
+    <p>© {{ year }} Nevora. All rights reserved</p>
+    <nav class="legal">
+      <a routerLink="/terms">Terms &amp; Conditions</a>
+      <a routerLink="/privacy">Privacy Policy</a>
+    </nav>
+  </div>
+
+</footer>
