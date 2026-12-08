@@ -1,0 +1,126 @@
+<aside class="sidebar" [class.open]="open">
+  <div class="sidebar-header">
+    <a
+      routerLink="/"
+      fragment="home"
+      class="sidebar-logo"
+      (click)="close()"
+    ></a>
+
+    <button
+      class="close-sidebar"
+      type="button"
+      aria-label="Close menu"
+      (click)="close()"
+    >
+      <i class="fa-solid fa-arrow-left-long"></i>
+    </button>
+  </div>
+
+  <nav class="sidebar-links" aria-label="Sidebar navigation">
+    <a
+      routerLink="/"
+      fragment="home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </a>
+
+    <a
+      routerLink="/properties"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-regular fa-building"></i>
+      <span>Properties</span>
+    </a>
+
+    <a
+      routerLink="/favorites"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-regular fa-heart"></i>
+      <span>Favorites</span>
+    </a>
+
+    <a
+      routerLink="/messages"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-regular fa-square"></i>
+      <span>Messages</span>
+    </a>
+
+    <a
+      routerLink="/ai-smart-room"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-solid fa-wand-magic-sparkles"></i>
+      <span>AI Smart Room</span>
+    </a>
+
+    <a
+      routerLink="/manual-designer"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-solid fa-pen-ruler"></i>
+      <span>Manual Designer</span>
+    </a>
+
+    <a
+      routerLink="/ask-ai"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-regular fa-circle-dot"></i>
+      <span>Ask AI</span>
+    </a>
+
+    <a
+      routerLink="/my-bookings"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-regular fa-calendar-check"></i>
+      <span>My Bookings</span>
+    </a>
+
+    <a
+      routerLink="/profile"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="fa-regular fa-circle-user"></i>
+      <span>Profile</span>
+    </a>
+
+    <a
+      routerLink="/settings"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      (click)="close()"
+    >
+      <i class="text-white fa-solid fa-gear"></i>
+      <span>Settings</span>
+    </a>
+  </nav>
+
+  <div class="sidebar-banner">
+    <img src="/images/Slider Photo.jpeg" alt="Building Better Tomorrows" />
+  </div>
+</aside>

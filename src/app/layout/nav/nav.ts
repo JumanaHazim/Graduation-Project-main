@@ -3,21 +3,26 @@ import {
   afterNextRender,
   Component,
   DestroyRef,
+  EventEmitter,
   inject,
+  Output,
   PLATFORM_ID,
   signal,
 } from '@angular/core';
-import { RouterLink, RouterLinkActive } from '@angular/router';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-navbar',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './nav.html',
   styleUrl: './nav.css',
 })
 export class nav {
   readonly activeSection = signal('home');
+
+  @Output() readonly sidebarToggle = new EventEmitter<void>();
+  @Output() readonly sidebarClose = new EventEmitter<void>();
 
   isMenuOpen = false;
 
@@ -36,6 +41,7 @@ export class nav {
 
   toggleMenu(): void {
     this.isMenuOpen = !this.isMenuOpen;
+    this.sidebarToggle.emit();
   }
 
   toggleDropdown(): void {
@@ -45,6 +51,7 @@ export class nav {
   closeMenu(): void {
     this.isMenuOpen = false;
     this.isDropdownOpen = false;
+    this.sidebarClose.emit();
   }
 
   private observeSections(): void {

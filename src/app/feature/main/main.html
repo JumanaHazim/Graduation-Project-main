@@ -1,4 +1,5 @@
-<app-navbar></app-navbar>
+<app-navbar (sidebarToggle)="toggleSidebar()" (sidebarClose)="closeSidebar()"></app-navbar>
+<app-sidebar id="main-sidebar" [open]="isSidebarOpen" (closed)="closeSidebar()"></app-sidebar>
 <div class="main-content">
   <section class="main-section" id="home">
     <app-home></app-home>
@@ -14,5 +15,11 @@
 
   <section class="main-section" id="contact">
     <app-contact></app-contact>
+  </section>
+  <section class="main-section" id="review">
+    <app-review></app-review>
+  </section>
+  <section class="main-section" id="footers">
+    <app-footer></app-footer>
   </section>
 </div>

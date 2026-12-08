@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.sidebar-layout-toggle {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  z-index: 2002;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background-color: #0d2240;
+  border: 0;
+  border-radius: 6px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.sidebar-layout-toggle:hover {
+  background-color: #b18465;
+}
+
+.sidebar-layout-content {
+  min-height: 100vh;
+}
+
+@media (max-width: 600px) {
+  .sidebar-layout-toggle {
+    top: 16px;
+    right: 16px;
+  }
+}

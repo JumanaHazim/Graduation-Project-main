@@ -1,0 +1,20 @@
+<button
+  class="sidebar-layout-toggle"
+  type="button"
+  aria-label="Toggle sidebar"
+  aria-controls="sidebar-layout-menu"
+  [attr.aria-expanded]="isSidebarOpen"
+  (click)="toggleSidebar()"
+>
+  <i class="fa-solid fa-bars"></i>
+</button>
+
+<app-sidebar
+  id="sidebar-layout-menu"
+  [open]="isSidebarOpen"
+  (closed)="closeSidebar()"
+></app-sidebar>
+
+<main class="sidebar-layout-content">
+  <router-outlet></router-outlet>
+</main>

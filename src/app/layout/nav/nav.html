@@ -1,7 +1,12 @@
 <nav class="navbar fixed-top">
   <!-- Left Section -->
   <div class="navbar-left">
-    <button class="menu-toggle" type="button" (click)="toggleMenu()">
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Toggle sidebar"
+      (click)="toggleMenu()"
+    >
       <i class="fa-solid fa-bars"></i>
     </button>
 
@@ -66,89 +71,3 @@
     <a routerLink="/login" class="login-btn">Login</a>
   </div>
 </nav>
-
-<!-- Sidebar Menu -->
-<aside class="sidebar" [class.open]="isMenuOpen">
-
-  <!-- Sidebar Header -->
-  <div class="sidebar-header">
-    <a routerLink="/" fragment="home" class="sidebar-logo" (click)="closeMenu()">
-    </a>
-
-    <button
-      class="close-sidebar"
-      type="button"
-      aria-label="Close menu"
-      (click)="closeMenu()"
-    >
-      <i class="fa-solid fa-arrow-left-long"></i>
-    </button>
-  </div>
-
-  <!-- Sidebar Navigation Links -->
-  <nav class="sidebar-links">
-
-    <a
-      routerLink="/"
-      fragment="home"
-      routerLinkActive="active"
-      (click)="closeMenu()"
-    >
-      <i class="fa-solid fa-house"></i>
-      <span>Home</span>
-    </a>
-
-    <a routerLink="/properties" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-regular fa-building"></i>
-      <span>Properties</span>
-    </a>
-
-    <a routerLink="/favorites" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-regular fa-heart"></i>
-      <span>Favorites</span>
-    </a>
-
-    <a routerLink="/messages" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-regular fa-square"></i>
-      <span>Messages</span>
-    </a>
-
-    <a routerLink="/ai-smart-room" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-solid fa-wand-magic-sparkles"></i>
-      <span>AI Smart Room</span>
-    </a>
-
-    <a routerLink="/manual-designer" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-solid fa-pen-ruler"></i>
-      <span>Manual Designer</span>
-    </a>
-
-    <a routerLink="/ask-ai" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-regular fa-circle-dot"></i>
-      <span>Ask AI</span>
-    </a>
-
-    <a routerLink="/my-bookings" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-regular fa-calendar-check"></i>
-      <span>My Bookings</span>
-    </a>
-
-    <a routerLink="/profile" routerLinkActive="active" (click)="closeMenu()">
-      <i class="fa-regular fa-circle-user"></i>
-      <span>Profile</span>
-    </a>
-
-    <a routerLink="/settings" routerLinkActive="active" (click)="closeMenu()">
-      <i class="text-white fa-solid fa-gear"></i>
-      <span>Settings</span>
-    </a>
-
-  </nav>
-
-  <!-- Promo Banner -->
-  <div class="sidebar-banner">
-    <img src="/images/Slider Photo.jpeg" alt="Building Better Tomorrows" />
-  </div>
-
-</aside>
-```
