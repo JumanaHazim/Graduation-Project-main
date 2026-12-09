@@ -1,1 +1,137 @@
-<h1 class="text-center">review works!</h1>
+<section class="testimonials-section">
+  <div class="container">
+    <div class="header-block">
+      <h2 class="main-title">What Our Clients Say</h2>
+      <p class="subtitle">
+        Trusted by hundreds of homeowners, buyers, and investors across the country. Our commitment to excellence drives every transaction.
+      </p>
+    </div>
+
+    <div class="rating-summary">
+      <span class="rating-score">{{ averageRating }}</span>
+      <span class="rating-max">/ 5</span>
+      <span class="divider"></span>
+      <div class="stars-row" [attr.aria-label]="averageRating + ' out of 5 stars'">
+        <span class="star filled" *ngFor="let s of stars" aria-hidden="true">★</span>
+      </div>
+      <span class="review-count">Based on {{ totalReviews }} reviews</span>
+    </div>
+
+    <div class="filter-pills" role="group" aria-label="Filter reviews by client type">
+      <button
+        type="button"
+        class="filter-btn"
+        *ngFor="let cat of categories"
+        [class.active]="selectedCategory === cat"
+        [attr.aria-pressed]="selectedCategory === cat"
+        (click)="selectCategory(cat)"
+      >
+        {{ cat }}
+      </button>
+    </div>
+
+    <div class="reviews-grid">
+      <article
+        class="review-card"
+        *ngFor="let item of filteredReviews; trackBy: trackById"
+      >
+        <div class="card-top">
+          <div class="client-info">
+            <img class="avatar" [src]="item.avatar" [alt]="item.name" loading="lazy" />
+            <div>
+              <h3 class="client-name">{{ item.name }}</h3>
+              <span class="verified-badge">Verified Client</span>
+            </div>
+          </div>
+          <span class="role-label">{{ item.roleLabel }}</span>
+        </div>
+
+        <div class="card-meta">
+          <div class="stars-row small" [attr.aria-label]="item.rating + ' out of 5 stars'">
+            <span
+              class="star"
+              *ngFor="let s of stars"
+              [class.filled]="s <= item.rating"
+              aria-hidden="true"
+              >★</span
+            >
+          </div>
+          <span class="review-date">{{ item.date }}</span>
+        </div>
+
+        <p class="review-comment">{{ item.comment }}</p>
+      </article>
+    </div>
+
+    <div class="cta-block">
+      <p class="cta-text">Have you recently closed a transaction with us?</p>
+      <button type="button" class="write-review-btn" (click)="openReviewModal()">
+        <span class="btn-icon" aria-hidden="true">✎</span>
+        <span>Write a Review</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-backdrop" *ngIf="isModalOpen" (click)="closeReviewModal()">
+    <div
+      class="modal-card"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reviewTitle"
+      (click)="$event.stopPropagation()"
+    >
+      
+      <ng-container *ngIf="!isSubmittedSuccess; else successState">
+        <h3 id="reviewTitle" class="modal-title">Write a Review</h3>
+        <p class="modal-subtitle">How was your experience?</p>
+
+        <div class="rating-picker" (mouseleave)="hoverRating = 0">
+          <button
+            type="button"
+            class="pick-star"
+            *ngFor="let s of stars"
+            [class.filled]="s <= (hoverRating || newRating)"
+            [attr.aria-label]="s + (s === 1 ? ' star' : ' stars')"
+            (mouseenter)="hoverRating = s"
+            (click)="setRating(s)"
+          >
+            ★
+          </button>
+        </div>
+
+        <textarea
+          class="comment-input"
+          rows="4"
+          [(ngModel)]="newComment"
+          name="comment"
+          placeholder="Tell us about your experience..."
+          aria-label="Your experience"
+        ></textarea>
+
+        <div class="modal-actions">
+          <button type="button" class="cancel-btn" (click)="closeReviewModal()">Cancel</button>
+          <button
+            type="button"
+            class="submit-btn"
+            [disabled]="!canSubmit"
+            (click)="submitForAdminApproval()"
+          >
+            Submit
+          </button>
+        </div>
+      </ng-container>
+
+      
+      <ng-template #successState>
+        <div class="success-box">
+          <div class="success-icon">✓</div>
+          <h3 class="modal-title">Thank You!</h3>
+          <p class="success-text">
+            Your review has been sent to our team and will be published after admin approval.
+          </p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</section>
